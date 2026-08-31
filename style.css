@@ -1,0 +1,2733 @@
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+
+    --magenta: #D81E5B;
+    --purple: #6D28D9;
+    --teal: #00A6A6;
+    --champagne: #D6C6A8;
+    --blue-dark: #111B3A;
+    --blue: #111B3A;
+
+    --yellow: var(--teal);
+    --yellow-soft: var(--champagne);
+
+    --white: #F5F3F0;
+    --black: #09090B;
+
+    --border: rgba(214, 198, 168, 0.28);
+
+    --font-title: "Druk Condensed PP", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Neue Montreal", Arial, sans-serif;
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background: var(--black);
+
+    color: var(--white);
+
+    font-family: var(--font-body);
+
+    overflow-x: hidden;
+
+    cursor: none;
+}
+
+body.menu-open {
+
+    overflow: hidden;
+
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+
+/* =====================================================
+   FONTS
+===================================================== */
+
+/*
+   Si tienes los archivos de fuente:
+
+   assets/fonts/DrukCondensedPP.ttf
+   assets/fonts/NeueMontreal-Regular.ttf
+
+   puedes descomentar estas líneas.
+*/
+
+/*
+
+@font-face {
+
+    font-family: "Druk Condensed PP";
+
+    src: url("assets/fonts/DrukCondensedPP.ttf")
+         format("truetype");
+
+    font-weight: normal;
+
+}
+
+
+@font-face {
+
+    font-family: "Neue Montreal";
+
+    src: url("assets/fonts/NeueMontreal-Regular.ttf")
+         format("truetype");
+
+    font-weight: normal;
+
+}
+
+*/
+
+
+/* =====================================================
+   CUSTOM CURSOR
+===================================================== */
+
+.cursor {
+
+    position: fixed;
+
+    width: 10px;
+    height: 10px;
+
+    background: var(--yellow);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    mix-blend-mode: difference;
+}
+
+
+.cursor-follower {
+
+    position: fixed;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--white);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9998;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        background 0.3s ease;
+
+}
+
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+.loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: var(--blue-dark);
+
+    z-index: 10000;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.loader.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+}
+
+
+.loader-number {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(6rem, 15vw, 15rem);
+
+    line-height: 0.8;
+
+    color: var(--yellow);
+
+}
+
+
+.loader-line {
+
+    width: 180px;
+
+    height: 2px;
+
+    background: var(--purple);
+
+    margin-top: 30px;
+
+    animation: loaderAnimation 1.5s ease-in-out infinite;
+
+}
+
+@keyframes loaderAnimation {
+
+    0% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    50% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    51% {
+        transform-origin: right;
+    }
+
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 96px;
+
+    padding: 0 4vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 100;
+
+    background: transparent;
+
+    mix-blend-mode: normal;
+
+    transition:
+        height 0.3s ease,
+        padding 0.3s ease,
+        background 0.3s ease,
+        backdrop-filter 0.3s ease;
+
+}
+
+.navbar.scrolled {
+
+    height: 70px;
+
+    padding: 0 3vw;
+
+    background: rgba(9, 9, 11, 0.75);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+}
+
+
+.logo {
+
+    font-family: var(--font-body);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.16em;
+
+}
+
+
+.logo span {
+
+    font-family: var(--font-body);
+
+    font-size: 0.5rem;
+
+    vertical-align: top;
+
+}
+
+
+.nav-menu {
+
+    display: flex;
+
+    gap: 35px;
+
+}
+
+
+.nav-menu a,
+.nav-status {
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.15em;
+
+}
+
+
+.nav-menu a {
+
+    position: relative;
+
+}
+
+
+.nav-menu a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+
+    height: 1px;
+
+    background: var(--teal);
+
+    transition: width 0.3s ease;
+
+}
+
+
+.nav-menu a:hover::after {
+
+    width: 100%;
+
+}
+
+
+.menu-toggle {
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+
+    cursor: pointer;
+
+}
+
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 24px;
+    height: 1px;
+
+    margin: 6px auto;
+
+    background: currentColor;
+
+    transition:
+        transform 0.35s ease,
+        color 0.3s ease;
+
+}
+
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+
+    color: var(--teal);
+
+}
+
+
+.nav-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--yellow);
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    background: var(--blue-dark);
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+}
+
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    background: var(--purple);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.25;
+
+    right: -150px;
+    top: -150px;
+
+}
+
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    background: var(--yellow);
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    opacity: 0.12;
+
+    left: -100px;
+    bottom: -100px;
+
+}
+
+
+.hero-content {
+
+    width: 100%;
+
+    padding: 150px 8vw 70px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.eyebrow,
+.section-label,
+.project-category {
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.2em;
+
+    font-weight: 500;
+
+}
+
+
+.eyebrow {
+
+    color: var(--yellow);
+
+    margin-bottom: 30px;
+
+}
+
+
+.hero h1 {
+
+    font-family: var(--font-title);
+
+    font-weight: normal;
+
+    font-size: clamp(6rem, 17vw, 18rem);
+
+    line-height: 0.75;
+
+    letter-spacing: -0.045em;
+
+    text-transform: uppercase;
+
+}
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: transparent;
+
+    -webkit-text-stroke: 2px var(--white);
+
+    margin-left: 8vw;
+
+}
+
+
+.hero-bottom {
+
+    margin-top: 80px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+}
+
+
+.hero-description {
+
+    max-width: 360px;
+
+    font-size: 0.95rem;
+
+    line-height: 1.5;
+
+    color: rgba(245, 243, 240, 0.72);
+
+}
+
+
+.circle-link {
+
+    width: 120px;
+    height: 120px;
+
+    border: 1px solid var(--white);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        transform 0.4s ease;
+
+}
+
+
+.circle-link span {
+
+    font-size: 0.65rem;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.1em;
+
+    text-align: center;
+
+}
+
+
+.circle-link .arrow {
+
+    font-size: 1.5rem;
+
+    margin-top: 5px;
+
+}
+
+
+.circle-link:hover {
+
+    background: var(--yellow);
+
+    color: var(--black);
+
+    transform: rotate(10deg);
+
+}
+
+
+.hero-background-text {
+
+    position: absolute;
+
+    font-family: var(--font-title);
+
+    font-size: 40vw;
+
+    line-height: 0.7;
+
+    color: transparent;
+
+    -webkit-text-stroke: 1px rgba(214, 198, 168, 0.12);
+
+    right: -5vw;
+
+    top: 25%;
+
+    pointer-events: none;
+
+}
+
+
+.hero-side-text {
+
+    position: absolute;
+
+    right: 30px;
+
+    bottom: 100px;
+
+    font-size: 0.55rem;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.1em;
+
+    opacity: 0.4;
+
+    writing-mode: vertical-rl;
+
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro {
+
+    background: var(--blue-dark);
+
+    color: var(--white);
+
+    min-height: 80vh;
+
+    padding: 150px 8vw;
+
+    display: grid;
+
+    grid-template-columns: 1fr 3fr;
+
+}
+
+
+.intro-number {
+
+    font-family: var(--font-title);
+
+    font-size: 4rem;
+
+    color: var(--magenta);
+
+}
+
+
+.intro-text {
+
+    max-width: 900px;
+
+}
+
+
+.intro .section-label {
+
+    color: var(--teal);
+
+}
+
+
+.intro h2 {
+
+    font-family: var(--font-title);
+
+    font-weight: normal;
+
+    font-size: clamp(5rem, 12vw, 12rem);
+
+    line-height: 0.8;
+
+    margin: 70px 0;
+
+    letter-spacing: -0.04em;
+
+}
+
+
+.intro h2 span {
+
+    display: block;
+
+    color: var(--magenta);
+
+    margin-left: 15vw;
+
+}
+
+
+.intro-copy {
+
+    max-width: 600px;
+
+    margin-left: 20%;
+
+    font-size: 1.1rem;
+
+    line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   WORK
+===================================================== */
+
+.work {
+
+    background: var(--black);
+
+    padding: 130px 4vw;
+
+}
+
+
+.section-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 20px;
+
+    margin-bottom: 100px;
+
+}
+
+
+.section-header > div {
+
+    display: flex;
+
+    gap: 30px;
+
+}
+
+
+.section-number {
+
+    color: var(--yellow);
+
+    font-family: var(--font-title);
+
+    font-size: 2rem;
+
+}
+
+
+.section-header p {
+
+    font-size: 0.6rem;
+
+    letter-spacing: 0.15em;
+
+    opacity: 0.5;
+
+}
+
+
+/* =====================================================
+   PROJECT GENERAL
+===================================================== */
+
+.project {
+
+    margin-bottom: 180px;
+
+}
+
+
+.project-image {
+
+    position: relative;
+
+    display: block;
+
+    overflow: hidden;
+
+    background-color: var(--blue);
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+
+.project-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: var(--magenta);
+
+    mix-blend-mode: multiply;
+
+    opacity: 0;
+
+    transition: opacity 0.5s ease;
+
+}
+
+
+.project-image:hover::after {
+
+    opacity: 0.4;
+
+}
+
+
+.image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    padding: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    z-index: 3;
+
+    font-size: 0.6rem;
+
+    letter-spacing: 0.15em;
+
+    opacity: 0;
+
+    transition: opacity 0.4s ease;
+
+}
+
+
+.project-image:hover .image-overlay {
+
+    opacity: 1;
+
+}
+
+
+.view-project {
+
+    background: var(--yellow);
+
+    color: var(--black);
+
+    padding: 12px 15px;
+
+}
+
+
+/* =====================================================
+   PROJECT 01
+===================================================== */
+
+.project-large .project-image {
+
+    height: 75vh;
+
+}
+
+
+.image-one {
+
+    background-image:
+        url("assets/images/project-01.jpg");
+
+}
+
+
+/* =====================================================
+   PROJECT INFO
+===================================================== */
+
+.project-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.project-info h3 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(4rem, 8vw, 8rem);
+
+    font-weight: normal;
+
+    line-height: 0.8;
+
+    margin-top: 15px;
+
+    letter-spacing: -0.03em;
+
+}
+
+
+.project-info h3 span {
+
+    color: var(--magenta);
+
+}
+
+
+.project-info > p {
+
+    font-size: 0.65rem;
+
+    opacity: 0.5;
+
+    max-width: 180px;
+
+    text-align: right;
+
+    line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   PROJECT 02
+===================================================== */
+
+.project-split {
+
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    min-height: 85vh;
+
+    align-items: center;
+
+    gap: 8vw;
+
+}
+
+
+.project-info-left,
+.project-info-right {
+
+    border-top: none;
+
+    display: block;
+
+}
+
+
+.project-split .project-image {
+
+    height: 75vh;
+    max-width: 100%;
+    overflow: hidden;
+
+}
+
+
+.image-two {
+
+    background-image:
+        url("assets/images/caja-juego.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    outline: none;
+    transform: none;
+    filter: none;
+
+}
+
+
+.image-two:hover,
+.image-two:focus,
+.image-two:focus-visible {
+
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    outline: none;
+    transform: none;
+
+}
+
+
+.project-description {
+
+    max-width: 300px;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+
+    opacity: 0.65;
+
+    margin: 40px 0;
+
+}
+
+
+.text-link {
+
+    display: inline-block;
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.15em;
+
+    border-bottom: 1px solid var(--white);
+
+    padding-bottom: 8px;
+
+}
+
+
+.text-link:hover {
+
+    color: var(--yellow);
+
+    border-color: var(--yellow);
+
+}
+
+
+/* =====================================================
+   PROJECT 03
+===================================================== */
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 0.6fr;
+
+    gap: 4vw;
+
+    align-items: end;
+
+}
+
+
+.project-grid .project-image {
+
+    height: 90vh;
+
+}
+
+
+.image-three {
+
+    background-image:
+        url("assets/images/project-03.jpg");
+
+}
+
+
+.project-title-block {
+
+    padding-bottom: 20px;
+
+}
+
+
+.project-title-block h3 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(5rem, 10vw, 10rem);
+
+    font-weight: normal;
+
+    line-height: 0.75;
+
+    margin: 20px 0;
+
+    color: var(--yellow);
+
+}
+
+
+.project-title-block p {
+
+    font-size: 0.7rem;
+
+    opacity: 0.5;
+
+}
+
+
+/* =====================================================
+   MAYHEM EDITORIAL CAROUSEL
+===================================================== */
+
+.mayhem-showcase {
+
+    margin: 40px 0 180px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.mayhem-heading {
+
+    max-width: 720px;
+
+    margin: 0 auto 70px;
+
+    text-align: center;
+
+}
+
+
+.mayhem-heading .section-label {
+
+    color: var(--teal);
+
+}
+
+
+.mayhem-heading h2 {
+
+    margin: 24px 0 20px;
+
+    font-family: var(--font-title);
+    font-size: clamp(5rem, 12vw, 11rem);
+    font-weight: normal;
+    line-height: 0.75;
+    letter-spacing: -0.04em;
+
+}
+
+
+.mayhem-heading p {
+
+    max-width: 360px;
+
+    margin: 0 auto;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    opacity: 0.65;
+
+}
+
+
+.mayhem-carousel {
+
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    align-items: center;
+    column-gap: clamp(1rem, 3vw, 3rem);
+
+    max-width: 1040px;
+
+    margin: 0 auto;
+
+    touch-action: pan-y;
+
+}
+
+
+.mayhem-carousel:focus-visible {
+
+    outline: 1px solid var(--teal);
+    outline-offset: 12px;
+
+}
+
+
+.mayhem-viewport {
+
+    position: relative;
+
+    grid-column: 2;
+
+    width: min(100%, 760px);
+    aspect-ratio: 1;
+
+    justify-self: center;
+
+    overflow: hidden;
+
+    background: var(--blue-dark);
+
+}
+
+
+.mayhem-slide {
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    opacity: 0;
+    transform: translateX(18px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+
+.mayhem-slide.is-active {
+
+    z-index: 1;
+
+    opacity: 1;
+    transform: translateX(0);
+
+}
+
+
+.mayhem-slide img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+
+.mayhem-control {
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+
+    font: inherit;
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+.mayhem-control:hover,
+.mayhem-control:focus-visible {
+
+    color: var(--teal);
+    transform: translateX(-4px);
+
+}
+
+
+.mayhem-next:hover,
+.mayhem-next:focus-visible {
+
+    transform: translateX(4px);
+
+}
+
+
+.mayhem-counter {
+
+    grid-column: 2;
+
+    margin-top: 24px;
+
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+
+    color: var(--champagne);
+
+}
+
+
+/* =====================================================
+   PROJECT 04
+===================================================== */
+
+.project-full .project-image {
+
+    position: relative;
+    height: 90vh;
+    overflow: hidden;
+
+}
+
+
+.image-four {
+
+    background-image: none;
+    background-color: var(--black);
+
+}
+
+
+.ritmo-video {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+
+    background: var(--black);
+    pointer-events: none;
+
+}
+
+
+.project-big-title {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 4vw;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-family: var(--font-title);
+
+    font-size: clamp(8rem, 25vw, 30rem);
+
+    line-height: 0.7;
+
+    color: transparent;
+
+    -webkit-text-stroke: 2px var(--white);
+
+    opacity: 0.8;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   PROJECT 05
+===================================================== */
+
+.image-five {
+
+    background-image:
+        url("assets/images/Animales.webp");
+
+}
+
+
+.project-split .image-five {
+
+    height: auto;
+
+    aspect-ratio: 992 / 1056;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+
+.reverse {
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+}
+
+
+.project-info-right {
+
+    padding-left: 3vw;
+
+}
+
+
+.project-info-right h3 {
+
+    color: var(--white);
+
+}
+
+
+.project-info-right h3 span {
+
+    color: var(--yellow);
+
+}
+
+
+/* =====================================================
+   PROJECT 06
+===================================================== */
+
+.image-six {
+
+    background-image:
+        url("assets/images/project-06.jpg");
+
+}
+
+
+/* =====================================================
+   MARQUEE
+===================================================== */
+
+.marquee {
+
+    background: var(--yellow);
+
+    color: var(--black);
+
+    width: calc(100% - 4vw);
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    padding: 20px 0;
+
+    transform: rotate(-2deg);
+
+    margin: 100px auto;
+
+}
+
+
+.marquee-track {
+
+    display: inline-flex;
+
+    animation: marquee 18s linear infinite;
+
+}
+
+
+.marquee span {
+
+    font-family: var(--font-title);
+
+    font-size: 7rem;
+
+    line-height: 0.8;
+
+    margin-right: 50px;
+
+}
+
+
+@keyframes marquee {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about {
+
+    background: var(--blue);
+
+    padding: 150px 8vw;
+
+    display: grid;
+
+    grid-template-columns: 1fr 3fr;
+
+}
+
+
+.about-number {
+
+    font-family: var(--font-title);
+
+    font-size: 4rem;
+
+    color: var(--yellow);
+
+}
+
+
+.about-content {
+
+    max-width: 1000px;
+
+}
+
+
+.about h2 {
+
+    font-family: var(--font-title);
+
+    font-weight: normal;
+
+    font-size: clamp(5rem, 11vw, 11rem);
+
+    line-height: 0.78;
+
+    margin: 70px 0;
+
+    letter-spacing: -0.04em;
+
+}
+
+
+.about h2 span {
+
+    display: block;
+
+    color: var(--yellow);
+
+    margin-left: 10vw;
+
+}
+
+
+.about-columns {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8vw;
+
+    margin-bottom: 100px;
+
+}
+
+
+.about-columns p {
+
+    font-size: 1rem;
+
+    line-height: 1.6;
+
+    color: rgba(245, 243, 240, 0.75);
+
+}
+
+
+.skills {
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.skills span {
+
+    display: block;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.15em;
+
+    transition:
+        padding-left 0.3s ease,
+        color 0.3s ease;
+
+}
+
+
+.skills span:hover {
+
+    padding-left: 20px;
+
+    color: var(--yellow);
+
+}
+
+
+/* =====================================================
+   STATEMENT
+===================================================== */
+
+.statement {
+
+    background: var(--blue-dark);
+
+    color: var(--white);
+
+    min-height: 70vh;
+
+    padding: 130px 8vw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.statement p {
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.2em;
+
+    color: var(--magenta);
+
+    margin-bottom: 50px;
+
+}
+
+
+.statement h2 {
+
+    font-family: var(--font-title);
+
+    font-weight: normal;
+
+    font-size: clamp(6rem, 14vw, 14rem);
+
+    line-height: 0.75;
+
+    letter-spacing: -0.04em;
+
+}
+
+
+.statement h2 span {
+
+    display: block;
+
+    color: var(--magenta);
+
+    margin-left: 12vw;
+
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact {
+
+    min-height: 90vh;
+
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--purple) 100%);
+
+    padding: 150px 8vw;
+
+    display: grid;
+
+    grid-template-columns: 1fr 3fr;
+
+}
+
+
+.contact-number {
+
+    font-family: var(--font-title);
+
+    font-size: 4rem;
+
+    color: var(--champagne);
+
+}
+
+
+.contact-content {
+
+    max-width: 1100px;
+
+}
+
+
+.contact h2 {
+
+    font-family: var(--font-title);
+
+    font-weight: normal;
+
+    font-size: clamp(6rem, 15vw, 15rem);
+
+    line-height: 0.72;
+
+    margin: 80px 0;
+
+    letter-spacing: -0.04em;
+
+}
+
+
+.contact h2 span {
+
+    display: block;
+
+    color: var(--yellow);
+
+    margin-left: 12vw;
+
+}
+
+
+.email-link {
+
+    display: inline-block;
+
+    font-size: clamp(1rem, 2vw, 1.5rem);
+
+    border-bottom: 2px solid var(--white);
+
+    padding-bottom: 8px;
+
+    transition: color 0.3s ease;
+
+}
+
+
+.email-link:hover {
+
+    color: var(--yellow);
+
+}
+
+
+.social-links {
+
+    margin-top: 100px;
+
+    display: flex;
+
+    gap: 35px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.social-links a {
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.15em;
+
+}
+
+
+.social-links a:hover {
+
+    color: var(--yellow);
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    background: var(--black);
+
+    border-top: 1px solid var(--border);
+
+    min-height: 80px;
+
+    padding: 25px 4vw;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 0.55rem;
+
+    letter-spacing: 0.15em;
+
+    opacity: 0.7;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        cursor: auto;
+    }
+
+    .cursor,
+    .cursor-follower {
+        display: none;
+    }
+
+
+    .navbar {
+
+        height: 70px;
+
+        padding: 0 5vw;
+
+    }
+
+    .navbar.scrolled {
+
+        height: 60px;
+
+        padding: 0 5vw;
+
+    }
+
+
+    .menu-toggle {
+
+        display: block;
+
+        position: relative;
+
+        z-index: 102;
+
+    }
+
+
+    .logo {
+
+        position: relative;
+
+        z-index: 102;
+
+    }
+
+
+    .nav-menu {
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 101;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(1rem, 4vh, 2.5rem);
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        overflow-y: auto;
+
+        padding: clamp(6rem, 18vh, 10rem) 10vw 10vh;
+        padding: clamp(6rem, 18dvh, 10rem) 10vw 10dvh;
+        padding-top: max(6rem, calc(4rem + env(safe-area-inset-top)));
+        padding-bottom: max(10dvh, env(safe-area-inset-bottom));
+
+        background: var(--black);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        clip-path: inset(0 0 100% 0);
+
+        transition:
+            opacity 0.35s ease,
+            clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+            visibility 0s linear 0.55s;
+
+    }
+
+
+    .navbar.menu-open .nav-menu {
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        clip-path: inset(0 0 0 0);
+
+        transition-delay: 0s;
+
+    }
+
+
+    .nav-menu a {
+
+        min-height: 44px;
+
+        font-family: var(--font-title);
+        font-size: clamp(3.5rem, 15vw, 6.5rem);
+        line-height: 0.8;
+        letter-spacing: -0.03em;
+
+    }
+
+
+    .nav-menu a::after {
+
+        display: none;
+
+    }
+
+
+    .navbar.menu-open .menu-toggle span:first-child {
+
+        transform: translateY(3.5px) rotate(45deg);
+
+    }
+
+
+    .navbar.menu-open .menu-toggle span:last-child {
+
+        transform: translateY(-3.5px) rotate(-45deg);
+
+    }
+
+
+    .nav-status {
+
+        font-size: 0.5rem;
+
+    }
+
+
+    .hero-content {
+
+        padding: 130px 5vw 50px;
+
+    }
+
+
+    .hero h1 {
+
+        font-size: clamp(5rem, 22vw, 12rem);
+
+    }
+
+
+    .hero h1 span {
+
+        margin-left: 0;
+
+    }
+
+
+    .hero-bottom {
+
+        margin-top: 50px;
+
+        align-items: flex-start;
+
+        gap: 40px;
+
+    }
+
+
+    .circle-link {
+
+        min-width: 90px;
+
+        width: 90px;
+
+        height: 90px;
+
+    }
+
+
+    .hero-side-text {
+
+        display: none;
+
+    }
+
+
+    .intro,
+    .about,
+    .contact {
+
+        grid-template-columns: 1fr;
+
+        padding: 100px 5vw;
+
+    }
+
+
+    .intro-number,
+    .about-number,
+    .contact-number {
+
+        margin-bottom: 40px;
+
+    }
+
+
+    .intro h2,
+    .about h2 {
+
+        margin: 50px 0;
+
+    }
+
+
+    .intro h2 span,
+    .about h2 span {
+
+        margin-left: 0;
+
+    }
+
+
+    .intro-copy {
+
+        margin-left: 0;
+
+    }
+
+
+    .work {
+
+        padding: 100px 5vw;
+
+    }
+
+
+    .project {
+
+        margin-bottom: 100px;
+
+    }
+
+
+    .mayhem-showcase {
+
+        margin-bottom: 100px;
+
+    }
+
+
+    .mayhem-heading {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .mayhem-carousel {
+
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        column-gap: 8px;
+
+    }
+
+
+    .project-large .project-image,
+    .project-split .project-image,
+    .project-grid .project-image,
+    .project-full .project-image {
+
+        height: 60vh;
+
+    }
+
+
+    .project-split .image-five {
+
+        height: auto;
+
+    }
+
+
+    .project-split,
+    .project-grid,
+    .reverse {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+    }
+
+
+    .project-info-right {
+
+        padding-left: 0;
+
+    }
+
+
+    .project-info {
+
+        display: block;
+
+    }
+
+
+    .project-info > p {
+
+        text-align: left;
+
+        margin-top: 20px;
+
+    }
+
+
+    .project-big-title {
+
+        font-size: 25vw;
+
+    }
+
+
+    .about-columns {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        margin-bottom: 70px;
+
+    }
+
+
+    .statement {
+
+        padding: 100px 5vw;
+
+        min-height: 60vh;
+
+    }
+
+
+    .statement h2 span {
+
+        margin-left: 0;
+
+    }
+
+
+    .contact h2 {
+
+        margin: 60px 0;
+
+    }
+
+
+    .contact h2 span {
+
+        margin-left: 0;
+
+    }
+
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .hero h1 {
+
+        font-size: 22vw;
+
+    }
+
+
+    .hero-bottom {
+
+        flex-direction: column;
+
+    }
+
+
+    .project-info h3 {
+
+        font-size: 18vw;
+
+    }
+
+
+    .project-title-block h3 {
+
+        font-size: 20vw;
+
+    }
+
+
+    .about h2,
+    .contact h2,
+    .statement h2 {
+
+        font-size: 18vw;
+
+    }
+
+
+    .marquee span {
+
+        font-size: 5rem;
+
+    }
+
+}
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(80px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(
+            0.16,
+            1,
+            0.3,
+            1
+        );
+
+}
+
+
+.reveal.revealed {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+}
+
+.nav-menu a:hover {
+
+    color: var(--teal);
+
+}
+
+
+/* MAYHEM: carousel integrated into the existing project image */
+.project-grid .project-image.mayhem-carousel {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    aspect-ratio: 1;
+
+    margin: 0;
+
+    background-image: none;
+
+    touch-action: pan-y;
+
+}
+
+
+.project-large .project-image.cocha-carousel {
+
+    position: relative;
+
+    display: block;
+
+    background-image: none;
+
+    overflow: hidden;
+    max-width: 100%;
+
+    touch-action: pan-y;
+
+}
+
+
+.cocha-slide {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateX(18px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+
+.cocha-slide::before {
+
+    content: "";
+
+    position: absolute;
+    inset: -10%;
+
+    background-image: var(--cocha-backdrop, none);
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(25px) saturate(1.2) brightness(0.85);
+    transform: scale(1.12);
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+}
+
+
+.cocha-slide::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(var(--cocha-tint-rgb, 214, 198, 168), 0.22),
+            rgba(9, 9, 11, 0.08) 42%,
+            rgba(9, 9, 11, 0.78) 100%
+        );
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+}
+
+
+.cocha-slide.is-active {
+
+    z-index: 1;
+
+    opacity: 1;
+    transform: translateX(0);
+
+}
+
+
+.cocha-slide.is-active::before,
+.cocha-slide.is-active::after {
+
+    opacity: 1;
+
+}
+
+
+.cocha-slide img {
+
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    margin: 0 auto;
+
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.2));
+
+}
+
+
+.cocha-control {
+
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+
+    font: inherit;
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition: color 0.3s ease;
+
+}
+
+
+.cocha-control:hover,
+.cocha-control:focus-visible {
+
+    color: var(--teal);
+
+}
+
+
+.cocha-prev {
+
+    left: clamp(0.5rem, 2vw, 1.5rem);
+
+}
+
+
+.cocha-next {
+
+    right: clamp(0.5rem, 2vw, 1.5rem);
+
+}
+
+
+.cocha-counter {
+
+    position: absolute;
+    z-index: 3;
+    bottom: clamp(0.75rem, 2vw, 1.5rem);
+    left: 50%;
+
+    margin: 0;
+
+    color: var(--champagne);
+
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+
+    transform: translateX(-50%);
+
+}
+
+
+@media (max-width: 640px) {
+
+    .cocha-slide::before,
+    .cocha-slide::after {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+.work {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+.work .section-header { order: 0; }
+.project-mayhem { order: 1; }
+.project-cochabamba { order: 2; }
+.project-kochala { order: 3; }
+.project-animales { order: 4; }
+.project-ritmo { order: 5; }
+.project-experimental { display: none; }
+
+
+.project-grid .mayhem-carousel .mayhem-slide {
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    transform: translateX(18px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-slide.is-active {
+
+    z-index: 1;
+
+    opacity: 1;
+    transform: translateX(0);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-slide img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-control {
+
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    transform: translateY(-50%);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-prev {
+
+    left: clamp(0.5rem, 2vw, 1.5rem);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-next {
+
+    right: clamp(0.5rem, 2vw, 1.5rem);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-control:hover,
+.project-grid .mayhem-carousel .mayhem-control:focus-visible {
+
+    transform: translateY(-50%);
+
+}
+
+
+.project-grid .mayhem-carousel .mayhem-counter {
+
+    position: absolute;
+    z-index: 2;
+    bottom: clamp(0.75rem, 2vw, 1.5rem);
+    left: 50%;
+
+    width: auto;
+
+    margin: 0;
+
+    transform: translateX(-50%);
+
+}
+
+
+@media (max-width: 900px) {
+
+    .project-grid .project-image.mayhem-carousel {
+
+        height: auto;
+
+    }
+
+}
